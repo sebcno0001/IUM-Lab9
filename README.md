@@ -1,0 +1,20 @@
+# Laboratorium 9 - potok ML w Jenkinsie
+
+Pipeline przygotowuje dane, trenuje model, ocenia jego jakość i zapisuje artefakty jednego przebiegu.
+
+## Zadanie 1 - Data prep i Train
+
+Przygotowanie danych i trening są osobnymi etapami. W `Data prep` tworzony jest zbiór Wine, a w `Train` model korzysta już z gotowego pliku. Taki podział pokazuje w Jenkinsie, czy problem wystąpił podczas zapisu danych, czy dopiero podczas uczenia modelu. Przy jednym wspólnym etapie trzeba byłoby szukać miejsca błędu w dłuższym logu.
+
+```bash
+docker build -t ium-lab9:1.0 .
+```
+
+## Uruchomienie lokalne
+
+```bash
+python -m pip install -r requirements.txt
+pytest
+python src/prepare_data.py
+python src/train.py
+```
