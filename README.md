@@ -10,6 +10,10 @@ Przygotowanie danych i trening są osobnymi etapami. W `Data prep` tworzony jest
 docker build -t ium-lab9:1.0 .
 ```
 
+## Zadanie 2 - Evaluate z progiem jakości
+
+Etap `Evaluate` oblicza accuracy na zbiorze testowym i zapisuje wynik w `metrics.json`. Przyjąłem próg `0.9`, ponieważ wymaga wysokiej skuteczności, ale pozostawia niewielki margines na różnice wynikające z podziału danych. Niższy próg przepuszczałby wyraźnie słabszy model, a wartość bliska `1.0` byłaby zbyt restrykcyjna dla niewidzianych danych.
+
 ## Uruchomienie lokalne
 
 ```bash
@@ -17,4 +21,5 @@ python -m pip install -r requirements.txt
 pytest
 python src/prepare_data.py
 python src/train.py
+python src/evaluate.py --min-accuracy 0.9
 ```

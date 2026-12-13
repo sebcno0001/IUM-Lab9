@@ -58,6 +58,12 @@ pipeline {
                 sh 'uv run python src/train.py'
             }
         }
+
+        stage('Evaluate') {
+            steps {
+                sh 'uv run python src/evaluate.py --min-accuracy 0.9'
+            }
+        }
     }
 
     post {
