@@ -14,6 +14,10 @@ docker build -t ium-lab9:1.0 .
 
 Etap `Evaluate` oblicza accuracy na zbiorze testowym i zapisuje wynik w `metrics.json`. Przyjąłem próg `0.9`, ponieważ wymaga wysokiej skuteczności, ale pozostawia niewielki margines na różnice wynikające z podziału danych. Niższy próg przepuszczałby wyraźnie słabszy model, a wartość bliska `1.0` byłaby zbyt restrykcyjna dla niewidzianych danych.
 
+## Zadanie 3 - archiwizacja artefaktów
+
+Po udanym przebiegu Jenkins archiwizuje `model.pkl` razem z `metrics.json`. Oba pliki pochodzą z tego samego buildu, dlatego wynik jakości można jednoznacznie połączyć z konkretnym modelem. Sam model nie informowałby, czy podczas ewaluacji spełnił wymagany próg.
+
 ## Uruchomienie lokalne
 
 ```bash

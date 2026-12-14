@@ -68,7 +68,7 @@ pipeline {
 
     post {
         success {
-            archiveArtifacts artifacts: 'model.pkl', fingerprint: true
+            archiveArtifacts artifacts: 'model.pkl, metrics.json', fingerprint: true
         }
     }
 }
