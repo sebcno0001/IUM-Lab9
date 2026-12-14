@@ -65,7 +65,7 @@ pipeline {
 
         stage('Evaluate') {
             steps {
-                sh 'uv run python src/evaluate.py --min-accuracy 1.1'
+                sh 'uv run python src/evaluate.py --min-accuracy 0.9'
             }
         }
     }

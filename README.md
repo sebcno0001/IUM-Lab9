@@ -26,6 +26,10 @@ Parametr `MAX_ITER` określa maksymalną liczbę iteracji regresji logistycznej 
 
 Tymczasowo ustawiłem próg accuracy na `1.1`, którego nie da się osiągnąć, ponieważ maksymalna wartość metryki wynosi `1.0`. Etap `Evaluate` kończy wtedy pipeline błędem. Archiwizacja nie powinna się wykonać, ponieważ model nie spełnia warunku jakości i nie może zostać uznany za poprawny wynik przebiegu.
 
+## Zadanie 6 - przebieg końcowy
+
+Po próbie awarii przywróciłem próg `0.9` i uruchomiłem cały pipeline. W porównaniu z laboratorium 8 proces nie kończy się już na testach i zapisaniu modelu. Teraz osobno przygotowuje dane, trenuje model z parametrem podanym przy starcie, oblicza accuracy, sprawdza próg jakości i archiwizuje model razem z metrykami. Nadal nie wykonuje wdrożenia modelu ani monitorowania jego jakości po wdrożeniu.
+
 ## Uruchomienie lokalne
 
 ```bash
