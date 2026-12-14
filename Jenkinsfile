@@ -10,6 +10,10 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    parameters {
+        string(name: 'MAX_ITER', defaultValue: '1000', description: 'Maksymalna liczba iteracji modelu')
+    }
+
     environment {
         DATA_PATH = 'data/wine.csv'
         TARGET_COLUMN = 'target'
@@ -55,7 +59,7 @@ pipeline {
 
         stage('Train') {
             steps {
-                sh 'uv run python src/train.py'
+                sh "uv run python src/train.py --max-iter ${params.MAX_ITER}"
             }
         }
 

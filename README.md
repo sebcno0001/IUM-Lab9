@@ -18,12 +18,16 @@ Etap `Evaluate` oblicza accuracy na zbiorze testowym i zapisuje wynik w `metrics
 
 Po udanym przebiegu Jenkins archiwizuje `model.pkl` razem z `metrics.json`. Oba pliki pochodzą z tego samego buildu, dlatego wynik jakości można jednoznacznie połączyć z konkretnym modelem. Sam model nie informowałby, czy podczas ewaluacji spełnił wymagany próg.
 
+## Zadanie 4 - parametryzacja treningu
+
+Parametr `MAX_ITER` określa maksymalną liczbę iteracji regresji logistycznej i jest przekazywany do skryptu treningowego. Wybrałem go, ponieważ wpływa na czas treningu oraz możliwość osiągnięcia zbieżności, więc warto zmieniać go bez edycji Jenkinsfile. Ziarno losowe i podział testowy pozostawiłem stałe, aby wyniki kolejnych buildów były porównywalne.
+
 ## Uruchomienie lokalne
 
 ```bash
 python -m pip install -r requirements.txt
 pytest
 python src/prepare_data.py
-python src/train.py
+python src/train.py --max-iter 1000
 python src/evaluate.py --min-accuracy 0.9
 ```

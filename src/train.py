@@ -1,3 +1,4 @@
+import argparse
 import os
 from pathlib import Path
 
@@ -33,12 +34,22 @@ def build_model(max_iter, seed):
     )
 
 
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--max-iter",
+        type=int,
+        default=int(setting("MODEL_MAX_ITER")),
+    )
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()
     data_path = ROOT / setting("DATA_PATH")
     model_path = ROOT / setting("MODEL_PATH")
     test_size = float(setting("TEST_SIZE"))
     seed = int(setting("RANDOM_SEED"))
-    max_iter = int(setting("MODEL_MAX_ITER"))
 
     if setting("MODEL_TYPE") != "logistic_regression":
         raise ValueError("Nieobsługiwany MODEL_TYPE.")
@@ -47,13 +58,14 @@ def main():
 
     data = load_data(data_path)
     X_train, _, y_train, _ = split_data(data, test_size, seed)
-    model = build_model(max_iter, seed)
+    model = build_model(args.max_iter, seed)
     model.fit(X_train, y_train)
 
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
     print(f"Model zapisano w: {model_path}", flush=True)
     print(f"Liczba próbek treningowych: {len(X_train)}", flush=True)
+    print(f"Maksymalna liczba iteracji: {args.max_iter}", flush=True)
 
 
 if __name__ == "__main__":
