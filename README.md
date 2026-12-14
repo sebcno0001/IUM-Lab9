@@ -22,6 +22,10 @@ Po udanym przebiegu Jenkins archiwizuje `model.pkl` razem z `metrics.json`. Oba 
 
 Parametr `MAX_ITER` określa maksymalną liczbę iteracji regresji logistycznej i jest przekazywany do skryptu treningowego. Wybrałem go, ponieważ wpływa na czas treningu oraz możliwość osiągnięcia zbieżności, więc warto zmieniać go bez edycji Jenkinsfile. Ziarno losowe i podział testowy pozostawiłem stałe, aby wyniki kolejnych buildów były porównywalne.
 
+## Zadanie 5 - celowa awaria jakości
+
+Tymczasowo ustawiłem próg accuracy na `1.1`, którego nie da się osiągnąć, ponieważ maksymalna wartość metryki wynosi `1.0`. Etap `Evaluate` kończy wtedy pipeline błędem. Archiwizacja nie powinna się wykonać, ponieważ model nie spełnia warunku jakości i nie może zostać uznany za poprawny wynik przebiegu.
+
 ## Uruchomienie lokalne
 
 ```bash
